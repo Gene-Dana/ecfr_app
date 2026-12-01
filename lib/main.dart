@@ -15,13 +15,18 @@ Future<void> main() async {
 
   const webPort = int.fromEnvironment('ECFR_WEB_PORT', defaultValue: 8081);
 
+  const webSecure = bool.fromEnvironment(
+    'ECFR_WEB_SECURE',
+    defaultValue: false,
+  );
+
   final repository = await GrpcEcfrRepository.connect(
     config: const EcfrConfig(
       host: host,
       port: port,
       webPort: webPort,
       secure: false,
-      webSecure: false,
+      webSecure: webSecure,
     ),
   );
 

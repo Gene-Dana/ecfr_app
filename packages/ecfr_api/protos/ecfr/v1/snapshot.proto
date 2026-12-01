@@ -1,0 +1,5 @@
+syntax = "proto3";
+package ecfr.v1;
+import "ecfr/v1/common.proto";
+service SnapshotService { rpc ListSnapshots(PageRequest) returns (SnapshotList); rpc GetSnapshot(IdRequest) returns (SnapshotMessage); rpc GetCurrentSnapshot(Empty) returns (SnapshotMessage); }
+message SnapshotList { repeated SnapshotMessage items = 1; }

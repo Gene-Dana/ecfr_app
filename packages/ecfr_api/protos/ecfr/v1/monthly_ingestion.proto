@@ -1,0 +1,37 @@
+
+syntax = "proto3";
+
+package ecfr.v1;
+
+import "ecfr/v1/common.proto";
+
+service MonthlyIngestionService {
+  rpc CreateJob(CreateMonthlyJobRequest) returns (MonthlyJobMessage);
+  rpc ListJobs(PageRequest) returns (MonthlyJobList);
+  rpc GetJob(IdRequest) returns (MonthlyJobMessage);
+  rpc PauseJob(IdRequest) returns (MonthlyJobMessage);
+  rpc ResumeJob(IdRequest) returns (MonthlyJobMessage);
+  rpc CancelJob(IdRequest) returns (MonthlyJobMessage);
+}
+
+message CreateMonthlyJobRequest {
+  // Inclusive start month, YYYY-MM.
+  string start_month = 1;
+
+  // Inclusive end month, YYYY-MM.
+  string end_month = 2;
+}
+
+message MonthlyJobList {
+  repeated MonthlyJobMessage items = 1;
+}
+
+message MonthlyJobMessage {
+  string id = 1;
+  string status = 2;
+  string month_start = 3;
+  string month_end = 4;
+  string current_as_of = 5;
+  int32 completed_months = 6;
+  string message = 7;
+}

@@ -1,0 +1,13 @@
+name: ecfr_data_source
+version: 1.0.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: '>=3.9.0 <4.0.0'
+dependencies:
+  ecfr_repository:
+    path: ../ecfr_repository
+
+dev_dependencies:
+  lints: ^6.0.0

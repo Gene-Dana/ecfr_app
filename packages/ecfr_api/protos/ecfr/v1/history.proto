@@ -1,0 +1,4 @@
+syntax = "proto3";
+package ecfr.v1;
+import "ecfr/v1/common.proto";
+service HistoryService { rpc GetAgencyHistory(IdRequest) returns (AgencyHistoryMessage); }

@@ -1,0 +1,30 @@
+
+syntax = "proto3";
+
+package ecfr.v1;
+
+import "ecfr/v1/common.proto";
+
+service IngestionService {
+  rpc ListJobs(PageRequest) returns (JobList);
+  rpc GetJob(IdRequest) returns (JobMessage);
+  rpc StartIngestion(StartIngestionRequest) returns (JobMessage);
+}
+
+message StartIngestionRequest {
+  // Empty means ingest the latest available eCFR content.
+  // Otherwise, use YYYY-MM-DD for historical ingestion.
+  string as_of = 1;
+}
+
+message JobList {
+  repeated JobMessage items = 1;
+}
+
+message JobMessage {
+  string id = 1;
+  string status = 2;
+  string created_at = 3;
+  string snapshot_id = 4;
+  string message = 5;
+}

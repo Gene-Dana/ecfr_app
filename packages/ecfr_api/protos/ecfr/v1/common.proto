@@ -1,0 +1,14 @@
+syntax = "proto3";
+package ecfr.v1;
+message Empty {}
+message PageRequest { int32 limit = 1; int32 offset = 2; string snapshot_id = 3; }
+message SnapshotRef { string snapshot_id = 1; }
+message SnapshotMessage { string id = 1; string status = 2; string created_at = 3; string published_at = 4; string content_hash = 5; int64 record_count = 6; string error = 7; }
+message AgencyMessage { string id = 1; string name = 2; string short_name = 3; string slug = 4; string description = 5; }
+message RegulationMessage { string id = 1; string title = 2; string chapter = 3; string subtitle = 4; string agency_id = 5; }
+message IdRequest { string id = 1; string snapshot_id = 2; }
+
+message AgencyMetricsMessage { string agency_id = 1; string snapshot_id = 2; int64 section_count = 3; int64 word_count = 4; int64 change_count = 5; double coverage = 6; }
+message AgencyHistoryMessage { string agency_id = 1; repeated HistoryPoint points = 2; }
+message HistoryPoint { string snapshot_id = 1; string date = 2; int64 section_count = 3; int64 word_count = 4; }
+message IntegrityMessage { string snapshot_id = 1; bool valid = 2; string expected_hash = 3; string actual_hash = 4; string details = 5; }

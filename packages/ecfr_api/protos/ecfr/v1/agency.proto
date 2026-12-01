@@ -1,0 +1,5 @@
+syntax = "proto3";
+package ecfr.v1;
+import "ecfr/v1/common.proto";
+service AgencyService { rpc ListAgencies(PageRequest) returns (AgencyList); rpc GetAgency(IdRequest) returns (AgencyMessage); rpc GetAgencyMetrics(IdRequest) returns (AgencyMetricsMessage); rpc GetAgencyHistory(IdRequest) returns (AgencyHistoryMessage); }
+message AgencyList { repeated AgencyMessage items = 1; }

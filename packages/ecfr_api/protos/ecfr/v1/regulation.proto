@@ -1,0 +1,8 @@
+syntax = "proto3";
+package ecfr.v1;
+import "ecfr/v1/common.proto";
+service RegulationService { rpc ListRegulations(PageRequest) returns (RegulationList); rpc GetRegulation(IdRequest) returns (RegulationMessage); rpc ListSectionVersions(IdRequest) returns (SectionVersionList); }
+message RegulationList { repeated RegulationMessage items = 1; }
+
+message SectionVersionMessage { string id = 1; string title = 2; string text = 3; string snapshot_id = 4; string part = 5; string section = 6; int32 cfr_title = 7; string regulation_id = 8; string content_hash = 9; }
+message SectionVersionList { repeated SectionVersionMessage items = 1; }

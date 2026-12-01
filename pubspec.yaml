@@ -1,0 +1,25 @@
+name: ecfr_app
+description: Flutter client for the eCFR analytics server.
+publish_to: none
+
+environment:
+  sdk: '>=3.9.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.1
+  bloc: ^9.1.1
+  equatable: ^2.0.7
+  ecfr_repository:
+    path: ./packages/ecfr_repository
+  material_ui: ^1.11.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

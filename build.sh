@@ -18,5 +18,7 @@ if [[ $DIR == *"Your branch is behind"* ]]; then
   echo "Update finished"
 fi
 
-# Build flutter for web
-$FLUTTER build web --release
+#build for release
+$FLUTTER build web --release \
+  --dart-define=ECFR_HOST="${ECFR_HOST}" \
+  --dart-define=ECFR_WEB_PORT="${ECFR_WEB_PORT}"

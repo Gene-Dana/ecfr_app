@@ -22,4 +22,4 @@ fi
 $FLUTTER build web --release \
   --dart-define=ECFR_HOST="${ECFR_HOST}" \
   --dart-define=ECFR_WEB_PORT="${ECFR_WEB_PORT}" \
-  --dart-define=ECFR_WEB_SECURE="${ECFR_WEB_SECURE}"
+  --dart-define=ECFR_WEB_SECURE="${ECFR_WEB_SECURE}"  

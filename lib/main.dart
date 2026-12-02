@@ -1,5 +1,6 @@
 import 'package:ecfr_app/agency_history/agency_history.dart';
 import 'package:ecfr_app/agency_history/view/agency_history_page.dart';
+import 'package:ecfr_app/app_bloc_observer.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ecfr_repository/ecfr_repository.dart';
@@ -29,7 +30,7 @@ Future<void> main() async {
       webSecure: webSecure,
     ),
   );
-
+  Bloc.observer = AppBlocObserver();
   runApp(EcfrApp(repository: repository));
 }
 

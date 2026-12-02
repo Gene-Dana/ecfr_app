@@ -1,3 +1,5 @@
+import 'dart:developer' as developer;
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AppBlocObserver extends BlocObserver {
@@ -5,19 +7,32 @@ class AppBlocObserver extends BlocObserver {
   void onError(BlocBase<dynamic> bloc, Object error, StackTrace stackTrace) {
     super.onError(bloc, error, stackTrace);
 
-    print('[BLOC ERROR] ${bloc.runtimeType}: $error');
-    print(stackTrace);
+    developer.log(
+      '$error',
+      name: 'BLOC ERROR: ${bloc.runtimeType}',
+      error: error,
+      stackTrace: stackTrace,
+    );
   }
 
   @override
   void onEvent(Bloc bloc, Object? event) {
     super.onEvent(bloc, event);
-    print('[BLOC EVENT] ${bloc.runtimeType}: $event');
+
+    developer.log('$event', name: 'BLOC EVENT: ${bloc.runtimeType}');
   }
 
   @override
   void onTransition(Bloc bloc, Transition transition) {
     super.onTransition(bloc, transition);
-    print('[BLOC TRANSITION] ${bloc.runtimeType}: $transition');
+
+    developer.log('$transition', name: 'BLOC TRANSITION: ${bloc.runtimeType}');
+  }
+
+  @override
+  void onChange(BlocBase<dynamic> bloc, Change<dynamic> change) {
+    super.onChange(bloc, change);
+
+    developer.log('$change', name: 'BLOC CHANGE: ${bloc.runtimeType}');
   }
 }

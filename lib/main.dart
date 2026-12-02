@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:developer' as developer;
+
 import 'package:ecfr_app/agency_history/agency_history.dart';
 import 'package:ecfr_app/agency_history/view/agency_history_page.dart';
 import 'package:ecfr_app/app_bloc_observer.dart';
@@ -31,7 +34,19 @@ Future<void> main() async {
     ),
   );
   Bloc.observer = AppBlocObserver();
-  runApp(EcfrApp(repository: repository));
+
+  runZonedGuarded(
+    () {
+      runApp(EcfrApp(repository: repository));
+    },
+    (error, stackTrace) {
+      developer.log(
+        'UNHANDLED APP ERROR',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    },
+  );
 }
 
 class EcfrApp extends StatelessWidget {

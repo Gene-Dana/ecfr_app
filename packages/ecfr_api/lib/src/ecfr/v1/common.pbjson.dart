@@ -62,6 +62,7 @@ const SnapshotMessage$json = {
     {'1': 'content_hash', '3': 5, '4': 1, '5': 9, '10': 'contentHash'},
     {'1': 'record_count', '3': 6, '4': 1, '5': 3, '10': 'recordCount'},
     {'1': 'error', '3': 7, '4': 1, '5': 9, '10': 'error'},
+    {'1': 'as_of', '3': 8, '4': 1, '5': 9, '10': 'asOf'},
   ],
 };
 
@@ -70,7 +71,8 @@ final $typed_data.Uint8List snapshotMessageDescriptor = $convert.base64Decode(
     'Cg9TbmFwc2hvdE1lc3NhZ2USDgoCaWQYASABKAlSAmlkEhYKBnN0YXR1cxgCIAEoCVIGc3RhdH'
     'VzEh0KCmNyZWF0ZWRfYXQYAyABKAlSCWNyZWF0ZWRBdBIhCgxwdWJsaXNoZWRfYXQYBCABKAlS'
     'C3B1Ymxpc2hlZEF0EiEKDGNvbnRlbnRfaGFzaBgFIAEoCVILY29udGVudEhhc2gSIQoMcmVjb3'
-    'JkX2NvdW50GAYgASgDUgtyZWNvcmRDb3VudBIUCgVlcnJvchgHIAEoCVIFZXJyb3I=');
+    'JkX2NvdW50GAYgASgDUgtyZWNvcmRDb3VudBIUCgVlcnJvchgHIAEoCVIFZXJyb3ISEwoFYXNf'
+    'b2YYCCABKAlSBGFzT2Y=');
 
 @$core.Deprecated('Use agencyMessageDescriptor instead')
 const AgencyMessage$json = {

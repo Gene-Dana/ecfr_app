@@ -4,6 +4,23 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AppBlocObserver extends BlocObserver {
   @override
+  void onClose(BlocBase<dynamic> bloc) {
+    super.onClose(bloc);
+
+    developer.log('Closed: ${bloc.runtimeType}', name: 'BLOC CLOSE');
+  }
+
+  @override
+  void onCreate(BlocBase<dynamic> bloc) {
+    super.onCreate(bloc);
+
+    developer.log(
+      'Created: ${bloc.runtimeType} state.${bloc.state}',
+      name: 'BLOC CREATE',
+    );
+  }
+
+  @override
   void onError(BlocBase<dynamic> bloc, Object error, StackTrace stackTrace) {
     super.onError(bloc, error, stackTrace);
 

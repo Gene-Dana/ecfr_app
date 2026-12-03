@@ -203,6 +203,7 @@ class SnapshotMessage extends $pb.GeneratedMessage {
     $core.String? contentHash,
     $fixnum.Int64? recordCount,
     $core.String? error,
+    $core.String? asOf,
   }) {
     final result = SnapshotMessage._();
     if (id != null) result.id = id;
@@ -212,6 +213,7 @@ class SnapshotMessage extends $pb.GeneratedMessage {
     if (contentHash != null) result.contentHash = contentHash;
     if (recordCount != null) result.recordCount = recordCount;
     if (error != null) result.error = error;
+    if (asOf != null) result.asOf = asOf;
     return result;
   }
 
@@ -235,6 +237,7 @@ class SnapshotMessage extends $pb.GeneratedMessage {
     ..aOS(5, _omitFieldNames ? '' : 'contentHash')
     ..aInt64(6, _omitFieldNames ? '' : 'recordCount')
     ..aOS(7, _omitFieldNames ? '' : 'error')
+    ..aOS(8, _omitFieldNames ? '' : 'asOf')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -321,6 +324,15 @@ class SnapshotMessage extends $pb.GeneratedMessage {
   $core.bool hasError() => $_has(6);
   @$pb.TagNumber(7)
   void clearError() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get asOf => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set asOf($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasAsOf() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearAsOf() => $_clearField(8);
 }
 
 class AgencyMessage extends $pb.GeneratedMessage {

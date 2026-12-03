@@ -23,11 +23,21 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
 
       final agencies = await repository.getAgencies(snapshotId: snapshot.id);
 
+      final metrics = await Future.wait(
+        agencies.map(
+          (agency) => repository.getAgencyMetrics(
+            agencyId: agency.id,
+            snapshotId: snapshot.id,
+          ),
+        ),
+      );
+
       emit(
         DashboardState(
           status: DashboardStatus.success,
           snapshot: snapshot,
           agencies: agencies,
+          metrics: metrics,
         ),
       );
     } catch (error) {

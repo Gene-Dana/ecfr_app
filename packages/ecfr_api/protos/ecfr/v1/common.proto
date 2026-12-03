@@ -3,7 +3,7 @@ package ecfr.v1;
 message Empty {}
 message PageRequest { int32 limit = 1; int32 offset = 2; string snapshot_id = 3; }
 message SnapshotRef { string snapshot_id = 1; }
-message SnapshotMessage { string id = 1; string status = 2; string created_at = 3; string published_at = 4; string content_hash = 5; int64 record_count = 6; string error = 7; }
+message SnapshotMessage { string id = 1; string status = 2; string created_at = 3; string published_at = 4; string content_hash = 5; int64 record_count = 6; string error = 7; string as_of = 8; }
 message AgencyMessage { string id = 1; string name = 2; string short_name = 3; string slug = 4; string description = 5; }
 message RegulationMessage { string id = 1; string title = 2; string chapter = 3; string subtitle = 4; string agency_id = 5; }
 message IdRequest { string id = 1; string snapshot_id = 2; }

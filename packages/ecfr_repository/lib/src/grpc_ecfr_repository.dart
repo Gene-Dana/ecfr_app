@@ -292,6 +292,7 @@ class GrpcEcfrRepository implements EcfrRepository {
   Snapshot _snapshotFromApi(api.SnapshotMessage response) => Snapshot(
     id: response.id,
     createdAt: DateTime.parse(response.createdAt),
+    asOf: response.asOf.isEmpty ? null : DateTime.parse(response.asOf),
     publishedAt: response.publishedAt.isEmpty
         ? null
         : DateTime.parse(response.publishedAt),

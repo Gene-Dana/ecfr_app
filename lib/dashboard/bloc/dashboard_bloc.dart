@@ -88,6 +88,14 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
           .whereType<AgencyIntegrity>()
           .toList();
 
+      final history = await Future.wait(
+        agencies.map(
+          (agency) => repository.getAgencyHistory(agencyId: agency.id),
+        ),
+      );
+      developer.log(
+        'History: ${history.map((h) => '${h.agencyId}: ${h.points.length} points').join('\n')}',
+      );
       emit(
         DashboardState(
           status: DashboardStatus.success,
@@ -96,6 +104,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
           agencies: agencies,
           metrics: metrics,
           integrity: availableIntegrity,
+          history: history,
         ),
       );
     } catch (error) {

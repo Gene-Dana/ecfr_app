@@ -1,0 +1,105 @@
+Flutter crash report.
+Please report a bug at https://github.com/flutter/flutter/issues.
+
+## command
+
+flutter run -d chrome --dart-define=ECFR_HOST=acclaim-exposable-flyaway.ngrok-free.dev --dart-define=ECFR_WEB_PORT=443 --dart-define=ECFR_WEB_SECURE=true
+
+## exception
+
+_TypeError: Null check operator used on a null value
+
+```
+#0      ResidentHandlers._toggleDebugBanner (package:flutter_tools/src/resident_runner.dart:881:37)
+#1      ResidentHandlers._takeVmServiceScreenshot (package:flutter_tools/src/resident_runner.dart:866:12)
+#2      ResidentHandlers.screenshot (package:flutter_tools/src/resident_runner.dart:844:24)
+#3      TerminalHandler._commonTerminalInputHandler (package:flutter_tools/src/resident_runner.dart:1892:32)
+#4      TerminalHandler.processTerminalInput (package:flutter_tools/src/resident_runner.dart:1939:13)
+#5      Zone.runUnaryGuarded (dart:async/zone.dart:486:14)
+#6      _BufferingStreamSubscription._sendData (dart:async/stream_impl.dart:381:11)
+#7      _BufferingStreamSubscription._add (dart:async/stream_impl.dart:312:7)
+#8      _SyncBroadcastStreamController._sendData (dart:async/broadcast_stream_controller.dart:385:25)
+#9      _BroadcastStreamController.add (dart:async/broadcast_stream_controller.dart:257:5)
+#10     _AsBroadcastStreamController.add (dart:async/broadcast_stream_controller.dart:488:11)
+#11     Zone.runUnaryGuarded (dart:async/zone.dart:486:14)
+#12     _BufferingStreamSubscription._sendData (dart:async/stream_impl.dart:381:11)
+#13     _BufferingStreamSubscription._add (dart:async/stream_impl.dart:312:7)
+#14     _SinkTransformerStreamSubscription._add (dart:async/stream_transformers.dart:67:11)
+#15     _EventSinkWrapper.add (dart:async/stream_transformers.dart:13:11)
+#16     _StringAdapterSink.add (dart:convert/string_conversion.dart:231:11)
+#17     _StringAdapterSink.addSlice (dart:convert/string_conversion.dart:236:7)
+#18     _Utf8ConversionSink.addSlice (dart:convert/string_conversion.dart:316:20)
+#19     _ErrorHandlingAsciiDecoderSink.addSlice (dart:convert/ascii.dart:292:17)
+#20     _ErrorHandlingAsciiDecoderSink.add (dart:convert/ascii.dart:278:5)
+#21     _ConverterStreamEventSink.add (dart:convert/chunked_conversion.dart:70:18)
+#22     _SinkTransformerStreamSubscription._handleData (dart:async/stream_transformers.dart:115:24)
+#23     Zone.runUnaryGuarded (dart:async/zone.dart:486:14)
+#24     _BufferingStreamSubscription._sendData (dart:async/stream_impl.dart:381:11)
+#25     _BufferingStreamSubscription._add (dart:async/stream_impl.dart:312:7)
+#26     _SyncStreamControllerDispatch._sendData (dart:async/stream_controller.dart:798:19)
+#27     _StreamController._add (dart:async/stream_controller.dart:663:7)
+#28     _StreamController.add (dart:async/stream_controller.dart:618:5)
+#29     _Socket._onData (dart:io-patch/socket_patch.dart:2906:41)
+#30     Zone.runUnaryGuarded (dart:async/zone.dart:486:14)
+#31     _BufferingStreamSubscription._sendData (dart:async/stream_impl.dart:381:11)
+#32     _BufferingStreamSubscription._add (dart:async/stream_impl.dart:312:7)
+#33     _SyncStreamControllerDispatch._sendData (dart:async/stream_controller.dart:798:19)
+#34     _StreamController._add (dart:async/stream_controller.dart:663:7)
+#35     _StreamController.add (dart:async/stream_controller.dart:618:5)
+#36     new _RawSocket.<anonymous closure> (dart:io-patch/socket_patch.dart:2344:31)
+#37     _NativeSocket.issueReadEvent.issue (dart:io-patch/socket_patch.dart:1679:14)
+#38     _microtaskLoop (dart:async/schedule_microtask.dart:40:35)
+#39     _startMicrotaskLoop (dart:async/schedule_microtask.dart:49:5)
+#40     _runPendingImmediateCallback (dart:isolate-patch/isolate_patch.dart:127:13)
+#41     _RawReceivePort._handleMessage (dart:isolate-patch/isolate_patch.dart:193:5)
+```
+
+## flutter doctor
+
+```
+[32m[✓][39m Flutter (Channel stable, 3.50.1, on macOS 27.0.1 26A434 darwin-arm64, locale en-US) [290ms]
+    [32m•[39m Flutter version 3.50.1 on channel stable at /Users/geneyllanes/development/flutter
+    [32m•[39m Upstream repository https://github.com/flutter/flutter.git
+    [32m•[39m Framework revision ae9b586f34 (2 weeks ago), 2026-11-18 17:01:07 -0800
+    [32m•[39m Engine revision 4d35714800
+    [32m•[39m Dart version 3.14.0
+    [32m•[39m DevTools version 2.61.0
+    [32m•[39m Feature flags: enable-web, enable-linux-desktop, enable-macos-desktop, enable-windows-desktop,
+      enable-android, enable-ios, cli-animations, enable-native-assets, enable-record-use,
+      enable-swift-package-manager, omit-legacy-version-file, enable-lldb-debugging, enable-uiscene-migration
+
+[31m[✗][39m Android toolchain - develop for Android devices [223ms]
+    [31m✗[39m Unable to locate Android SDK.
+      Install Android Studio from: https://developer.android.com/studio/index.html
+      On first launch it will assist you in installing the Android SDK components.
+      (or visit https://flutter.dev/to/macos-android-setup for detailed instructions).
+      If the Android SDK has been installed to a custom location, please use
+      `flutter config --android-sdk` to update to that location.
+
+
+[33m[!][39m Xcode - develop for iOS and macOS (Xcode 27.2) [1,083ms]
+    [32m•[39m Xcode at /Applications/Xcode.app/Contents/Developer
+    [32m•[39m Build 27B52
+    [33m![39m iOS 27.2 Simulator not installed; this may be necessary for iOS and macOS development.
+      To download and install the platform, open Xcode, select Xcode > Settings > Components,
+      and click the GET button for the required platform.
+
+      For more information, please visit:
+        https://developer.apple.com/documentation/xcode/installing-additional-simulator-runtimes
+    [32m•[39m CocoaPods version 1.16.2
+
+[32m[✓][39m Chrome - develop for the web [4ms]
+    [32m•[39m Chrome at /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+
+[32m[✓][39m Connected device (2 available) [6.6s]
+    [32m•[39m macOS (desktop) • macos  • darwin-arm64   • macOS 27.0.1 26A434 darwin-arm64
+    [32m•[39m Chrome (web)    • chrome • web-javascript • Google Chrome 158.0.8127.37
+    [33m![39m Error: Browsing on the local area network for Gene’s iPhone. Ensure the device is unlocked and attached
+      with a cable or associated with the same local area network as this Mac.
+      The device must be opted into Developer Mode to connect wirelessly. (code -27)
+
+[32m[✓][39m Network resources [573ms]
+    [32m•[39m All expected network resources are available.
+
+[33m![39m Doctor found issues in 2 categories.
+```

@@ -11,6 +11,7 @@ class DashboardState extends Equatable {
     this.error,
     this.metrics = const [],
     this.integrity = const [],
+    this.history = const [],
   });
 
   final DashboardStatus status;
@@ -19,6 +20,7 @@ class DashboardState extends Equatable {
   final List<Agency> agencies;
   final List<AgencyMetrics> metrics;
   final List<AgencyIntegrity> integrity;
+  final List<AgencyHistory> history;
   final String? error;
 
   @override
@@ -29,6 +31,7 @@ class DashboardState extends Equatable {
     agencies,
     metrics,
     integrity,
+    history,
     error,
   ];
 }

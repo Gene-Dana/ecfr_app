@@ -59,10 +59,12 @@ class EcfrApp extends StatelessWidget {
 
   final EcfrRepository repository;
 
+  static const mobileBreakpoint = 768.0;
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => AppNavigationCubit(),
+      create: (_) => AppNavigationCubit(),
       child: MaterialApp(
         title: 'eCFR Analytics',
         theme: ThemeData(
@@ -71,41 +73,67 @@ class EcfrApp extends StatelessWidget {
           ),
           useMaterial3: true,
         ),
+        home: LayoutBuilder(
+          builder: (context, constraints) {
+            final isMobile = constraints.maxWidth < mobileBreakpoint;
 
-        home: BlocBuilder<AppNavigationCubit, AppNavigationState>(
-          builder: (context, state) {
-            return Scaffold(
-              body: Row(
-                children: [
-                  buildNavigationDrawer(context, state),
-                  const VerticalDivider(width: 1),
-                  Expanded(
-                    child: switch (state.currentPage) {
-                      AppPage.dashboard => BlocProvider(
-                        create: (_) =>
-                            DashboardBloc(repository)
-                              ..add(const DashboardRequested()),
-                        child: const DashboardPage(),
-                      ),
-
-                      AppPage.data => BlocProvider(
-                        create: (_) =>
-                            MonthlyIngestionBloc(repository: repository)
-                              ..add(const MonthlyJobsRequested()),
-                        child: const MonthlyIngestionPage(),
-                      ),
-                    },
+            return BlocBuilder<AppNavigationCubit, AppNavigationState>(
+              builder: (context, state) {
+                final page = switch (state.currentPage) {
+                  AppPage.dashboard => BlocProvider(
+                    key: const ValueKey(AppPage.dashboard),
+                    create: (_) =>
+                        DashboardBloc(repository)
+                          ..add(const DashboardRequested()),
+                    child: const DashboardPage(),
                   ),
-                ],
-              ),
+                  AppPage.data => BlocProvider(
+                    key: const ValueKey(AppPage.data),
+                    create: (_) =>
+                        MonthlyIngestionBloc(repository: repository)
+                          ..add(const MonthlyJobsRequested()),
+                    child: const MonthlyIngestionPage(),
+                  ),
+                };
 
-              // body: BlocProvider(
-              //   create: (_) =>
-              //       MonthlyIngestionBloc(repository: repository)
-              //         ..add(const MonthlyJobsRequested()),
-              // child: const MonthlyIngestionPage(),
+                if (isMobile) {
+                  return Scaffold(
+                    appBar: AppBar(title: const Text('eCFR Analytics')),
+                    body: page,
+                    bottomNavigationBar: NavigationBar(
+                      selectedIndex: state.currentPage == AppPage.dashboard
+                          ? 0
+                          : 1,
+                      onDestinationSelected: (index) {
+                        context.read<AppNavigationCubit>().navigateTo(
+                          index == 0 ? AppPage.dashboard : AppPage.data,
+                        );
+                      },
+                      destinations: const [
+                        NavigationDestination(
+                          icon: Icon(Icons.dashboard_outlined),
+                          label: 'Dashboard',
+                        ),
+                        NavigationDestination(
+                          icon: Icon(Icons.analytics_outlined),
+                          label: 'Data',
+                        ),
+                      ],
+                    ),
+                  );
+                }
+
+                return Scaffold(
+                  body: Row(
+                    children: [
+                      buildNavigationDrawer(context, state),
+                      const VerticalDivider(width: 1),
+                      Expanded(child: page),
+                    ],
+                  ),
+                );
+              },
             );
-            // );
           },
         ),
       ),

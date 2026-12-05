@@ -87,9 +87,12 @@ class EcfrApp extends StatelessWidget {
                               ..add(const DashboardRequested()),
                         child: const DashboardPage(),
                       ),
+
                       AppPage.agencies => BlocProvider(
-                        create: (_) => AgencyHistoryBloc(repository),
-                        child: const AgencyHistoryPage(),
+                        create: (_) =>
+                            MonthlyIngestionBloc(repository: repository)
+                              ..add(const MonthlyJobsRequested()),
+                        child: const MonthlyIngestionPage(),
                       ),
                       AppPage.analytics => BlocProvider(
                         create: (_) => DashboardBloc(repository),

@@ -6,15 +6,29 @@ class DashboardState extends Equatable {
   const DashboardState({
     this.status = DashboardStatus.initial,
     this.snapshot,
+    this.snapshots = const [],
     this.agencies = const [],
     this.error,
     this.metrics = const [],
+    this.integrity = const [],
   });
+
   final DashboardStatus status;
   final Snapshot? snapshot;
+  final List<Snapshot> snapshots;
   final List<Agency> agencies;
   final List<AgencyMetrics> metrics;
+  final List<AgencyIntegrity> integrity;
   final String? error;
+
   @override
-  List<Object?> get props => [status, snapshot, agencies, metrics, error];
+  List<Object?> get props => [
+    status,
+    snapshot,
+    snapshots,
+    agencies,
+    metrics,
+    integrity,
+    error,
+  ];
 }

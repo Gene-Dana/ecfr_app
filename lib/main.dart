@@ -88,19 +88,11 @@ class EcfrApp extends StatelessWidget {
                         child: const DashboardPage(),
                       ),
 
-                      AppPage.agencies => BlocProvider(
+                      AppPage.data => BlocProvider(
                         create: (_) =>
                             MonthlyIngestionBloc(repository: repository)
                               ..add(const MonthlyJobsRequested()),
                         child: const MonthlyIngestionPage(),
-                      ),
-                      AppPage.analytics => BlocProvider(
-                        create: (_) => DashboardBloc(repository),
-                        child: const DashboardPage(),
-                      ),
-                      AppPage.integrity => BlocProvider(
-                        create: (_) => DashboardBloc(repository),
-                        child: const DashboardPage(),
                       ),
                     },
                   ),
@@ -121,7 +113,7 @@ class EcfrApp extends StatelessWidget {
   }
 }
 
-enum AppPage { dashboard, agencies, analytics, integrity }
+enum AppPage { dashboard, data }
 
 class AppNavigationState {
   const AppNavigationState(this.currentPage);
@@ -169,28 +161,13 @@ Widget buildNavigationDrawer(BuildContext context, AppNavigationState state) {
               AppPage.dashboard,
             ),
           ),
-          ListTile(
-            leading: const Icon(Icons.account_balance_outlined),
-            title: const Text('Agencies'),
-            selected: state.currentPage == AppPage.agencies,
-            onTap: () =>
-                context.read<AppNavigationCubit>().navigateTo(AppPage.agencies),
-          ),
+
           ListTile(
             leading: const Icon(Icons.analytics_outlined),
-            title: const Text('Analytics'),
-            selected: state.currentPage == AppPage.analytics,
-            onTap: () => context.read<AppNavigationCubit>().navigateTo(
-              AppPage.analytics,
-            ),
-          ),
-          ListTile(
-            leading: const Icon(Icons.verified_outlined),
-            title: const Text('Integrity'),
-            selected: state.currentPage == AppPage.integrity,
-            onTap: () => context.read<AppNavigationCubit>().navigateTo(
-              AppPage.integrity,
-            ),
+            title: const Text('Data'),
+            selected: state.currentPage == AppPage.data,
+            onTap: () =>
+                context.read<AppNavigationCubit>().navigateTo(AppPage.data),
           ),
         ],
       ),

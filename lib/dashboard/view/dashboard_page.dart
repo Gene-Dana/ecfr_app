@@ -58,18 +58,26 @@ class DashboardPage extends StatelessWidget {
           (max, metric) => metric.wordCount > max ? metric.wordCount : max,
         );
 
+        final isMobile = MediaQuery.sizeOf(context).width < 768;
+
         return Scaffold(
           appBar: AppBar(
             title: const Text('Code of Federal Regulations'),
             bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(190),
+              preferredSize: Size.fromHeight(isMobile ? 130 : 190),
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                padding: EdgeInsets.fromLTRB(
+                  isMobile ? 8 : 16,
+                  0,
+                  isMobile ? 8 : 16,
+                  isMobile ? 6 : 12,
+                ),
                 child: Card(
+                  margin: EdgeInsets.zero,
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: isMobile ? 8 : 16,
+                      vertical: isMobile ? 2 : 8,
                     ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
@@ -78,10 +86,14 @@ class DashboardPage extends StatelessWidget {
                         DropdownButtonFormField<Snapshot>(
                           initialValue: state.snapshot,
                           isExpanded: true,
-                          decoration: const InputDecoration(
+                          decoration: InputDecoration(
                             labelText: 'Regulatory snapshot',
+                            isDense: true,
+                            contentPadding: EdgeInsets.symmetric(
+                              vertical: isMobile ? 4 : 12,
+                            ),
                             border: InputBorder.none,
-                            prefixIcon: Icon(Icons.storage),
+                            prefixIcon: const Icon(Icons.storage),
                           ),
                           selectedItemBuilder: (context) {
                             return publishedSnapshots.map((snapshot) {
@@ -131,9 +143,9 @@ class DashboardPage extends StatelessWidget {
                         ),
                         const Divider(height: 1),
                         Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 10,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: isMobile ? 8 : 12,
+                            vertical: isMobile ? 4 : 10,
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -142,7 +154,7 @@ class DashboardPage extends StatelessWidget {
                                 'Snapshot integrity · SHA-256',
                                 style: Theme.of(context).textTheme.labelMedium,
                               ),
-                              const SizedBox(height: 6),
+                              const SizedBox(height: 4),
                               SelectableText(
                                 state.snapshot?.contentHash.isNotEmpty == true
                                     ? state.snapshot!.contentHash
@@ -150,7 +162,7 @@ class DashboardPage extends StatelessWidget {
                                 style: Theme.of(context).textTheme.bodySmall
                                     ?.copyWith(fontFamily: 'monospace'),
                               ),
-                              const SizedBox(height: 4),
+                              const SizedBox(height: 2),
                               Text(
                                 'Records: ${_formatNumber(state.snapshot?.recordCount ?? 0)}',
                                 style: Theme.of(context).textTheme.bodySmall,
@@ -174,29 +186,41 @@ class DashboardPage extends StatelessWidget {
                 padding: const EdgeInsets.all(24),
                 children: [
                   if (state.snapshot != null)
-                    Wrap(
-                      spacing: 16,
-                      runSpacing: 16,
-                      children: [
-                        _SummaryCard(
-                          title: 'Agencies',
-                          value: state.agencies.length.toString(),
-                          description: 'Agencies represented in this snapshot',
-                          width: wide ? 240 : 160,
-                        ),
-                        _SummaryCard(
-                          title: 'Agency-attributed words',
-                          value: _formatNumber(totalAgencyWords),
-                          description: 'May include overlapping assignments',
-                          width: wide ? 300 : 200,
-                        ),
-                        _SummaryCard(
-                          title: 'Published snapshots',
-                          value: publishedSnapshots.length.toString(),
-                          description: 'Available historical snapshots',
-                          width: wide ? 240 : 160,
-                        ),
-                      ],
+                    LayoutBuilder(
+                      builder: (context, constraints) {
+                        final wide = constraints.maxWidth >= 800;
+                        final spacing = 16.0;
+                        final cardWidth = wide
+                            ? (constraints.maxWidth - spacing * 2) / 3
+                            : constraints.maxWidth;
+
+                        return Wrap(
+                          spacing: spacing,
+                          runSpacing: spacing,
+                          children: [
+                            _SummaryCard(
+                              title: 'Agencies',
+                              value: state.agencies.length.toString(),
+                              description:
+                                  'Agencies represented in this snapshot',
+                              width: cardWidth,
+                            ),
+                            _SummaryCard(
+                              title: 'Agency-attributed words',
+                              value: _formatNumber(totalAgencyWords),
+                              description:
+                                  'May include overlapping assignments',
+                              width: cardWidth,
+                            ),
+                            _SummaryCard(
+                              title: 'Published snapshots',
+                              value: publishedSnapshots.length.toString(),
+                              description: 'Available historical snapshots',
+                              width: cardWidth,
+                            ),
+                          ],
+                        );
+                      },
                     ),
 
                   const SizedBox(height: 36),
